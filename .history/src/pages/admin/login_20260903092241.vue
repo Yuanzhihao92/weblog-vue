@@ -1,0 +1,40 @@
+<template>
+    <div class = "grid grid-cols-2 h-screen">
+        <div class = "col-span-2 order-2 p-10 md:col-span-1 md:order-1 bg-black">
+            <div class="flex justify-center items-center h-full">
+                左边栏
+            </div>
+        </div>
+        <div class = "col-span-2 order-1 p-10 md:col-span-1 md:order-2 bg-white">
+            <div class="flex justify-center items-center h-full flex-col">
+                <h1 class="font-bold text-4xl mb-5">欢迎回来</h1>
+
+                <div class="flex items-center justify-center mb-7 text-gray-400 space-x-2">
+                    <span class="h-[1px]"></span>
+
+                </div>
+
+
+                <el-form class="w-5/6 md:w-2/5">
+                    <el-form-item ">
+                        <el-input size="large" placeholder="请输入用户名" :prefix-icon="User" Clear/>
+                    </el-form-item>
+                    <el-form-item >
+                        <el-input size="large" placeholder="请输入用户名" :prefix-icon="Lock"/>
+                    </el-form-item>
+                    <el-form-item>
+                        <el-button class="w-full" size="large" type="primary">登录</el-button>
+                    </el-form-item>
+
+                </el-form>
+            </div>
+        </div>
+    </div>
+</template>
+
+<script lang="ts" setup>
+
+import { Lock, User } from '@element-plus/icons-vue';
+
+
+</script>
