@@ -3,7 +3,10 @@ import '@/assets/main.css'
 import { createApp } from 'vue'
 import App from '@/App.vue'
 import router from '@/router'
+import '@/permission.js'
 import * as ElementPlusIconsVue from '@element-plus/icons-vue'
+import 'nprogress/nprogress.css'
+
 
 import 'animate.css'
 

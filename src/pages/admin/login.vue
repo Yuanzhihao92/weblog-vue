@@ -22,7 +22,7 @@
                         <el-input size="large" v-model="form.username" placeholder="请输入用户名" :prefix-icon="User" Clear/>
                     </el-form-item>
                     <el-form-item prop = 'password'>
-                        <el-input size="large" type="password" v-model="form.password" placeholder="请输入密码" :prefix-icon="Lock"/>
+                        <el-input size="large" type="password" v-model="form.password" placeholder="请输入密码" :prefix-icon="Lock" clearable show-password/>
                     </el-form-item>
                     <el-form-item>
                         <el-button class="w-full" size="large" type="primary" :loading = "loading" @click="onSubmit">登录</el-button>
@@ -89,10 +89,10 @@ const onSubmit = () => {
 
             login(form.username, form.password).then((res) => {
             console.log(res)
-            if(res.data.success == true){
+            if(res.success == true){
                 showMessage("登录成功")
 
-                let token = res.data.data.token
+                let token = res.data.token
                 setToken(token)
 
                 router.push('/admin/index')
