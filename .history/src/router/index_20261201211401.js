@@ -1,5 +1,7 @@
 import Index from '@/pages/frontend/index.vue'
 import Login from '@/pages/admin/login.vue'
+import AdminIndex from '@/pages/admin/index.vue'
+import Admin from '@/layouts/admin/admin.vue'
 import { createRouter,createWebHashHistory } from 'vue-router'
 import { patchProp } from 'vue'
 
@@ -21,12 +23,20 @@ const routes = [
         }
     },
     {
-        path:"/admin/index",
-        component:AdminIndex,
-        meta:{
-            title:'admin 后台首页'
-        }
+        path:"/admin",
+        component:Admin,
+        children:[
+            {
+                path:"/admin/index",
+                component:AdminIndex,
+                meta:{
+                    title:'admin 后台首页'
+                }
+            }
+        ]
+
     }
+
 ]
 
 //创建路由

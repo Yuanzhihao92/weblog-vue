@@ -1,6 +1,8 @@
 import Index from '@/pages/frontend/index.vue'
 import Login from '@/pages/admin/login.vue'
+import AdminIndex from '@/pages/admin/index.vue'
 import { createRouter,createWebHashHistory } from 'vue-router'
+import { patchProp } from 'vue'
 
 //统一声明路由
 
@@ -18,7 +20,15 @@ const routes = [
         meta:{
             title:'weblog 登录'
         }
+    },
+    {
+        path:"/admin/index",
+        component:AdminIndex,
+        meta:{
+            title:'admin 后台首页'
+        }
     }
+
 ]
 
 //创建路由
