@@ -13,12 +13,23 @@
 
 
         <div class="ml-auto flex">
-            <el-tooltip class="box-item" effect="dark" content="全屏" placement="bottom">
 
+            <el-tooltip class="box-item" effect="dark" content="刷新" placement="bottom">
                 <div
-                    class="w-[42px] h-[64px] cursor-pointer flex items-center justify-center text-gray-700 hover:bg-gray-200">
+                    class="w-[42px] h-[64px] cursor-pointer flex items-center justify-center text-gray-700 hover:bg-gray-200" @click="handleRefresh">
                     <el-icon>
-                        <FullScreen />
+                        <Refresh />
+                    </el-icon>
+                </div>
+
+            </el-tooltip>
+
+            <el-tooltip class="box-item" effect="dark" content="全屏" placement="bottom">
+                <div
+                    class="w-[42px] h-[64px] cursor-pointer flex items-center justify-center text-gray-700 hover:bg-gray-200" @click="toggle">
+                    <el-icon>
+                        <FullScreen v-if="!isFullscreen"/>
+                        <Aim v-else/>
                     </el-icon>
                 </div>
 
@@ -49,12 +60,17 @@
 
 <script setup>
 import { useMenuStore } from '@/stores/menu';
+import { useFullscreen } from '@vueuse/core';
+
+const {isFullscreen,toggle} = useFullscreen();
 
 const menuStore = useMenuStore();
 
 const handleMenuWidth = () => {
     menuStore.handleMenuWidth()
 }
+
+const handleRefresh=()=> location.reload()
 
 
 
