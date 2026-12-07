@@ -2,9 +2,10 @@
     <div class="bg-white h-[64px] flex pr-4 border-b border-slate-200">
 
         <el-tooltip cless="box-item" effect="dark" content="收起菜单" placement="bottom">
-            <div   class="w-[42px] h-[64px] cursor-pointer flex items-center justify-center text-gray-700 hover:bg-gray-200">
+            <div   class="w-[42px] h-[64px] cursor-pointer flex items-center justify-center text-gray-700 hover:bg-gray-200"  @click="handleMenuWidth">
                 <el-icon>
-                    <Fold />
+                    <Fold v-if = "menuStore.menuWidth=='250px'" />
+                    <Expand v-else/>
                 </el-icon>
             </div>
         </el-tooltip>
@@ -46,8 +47,15 @@
 
 </template>
 
-<script setup lang="ts">
+<script setup>
+import { useMenuStore } from '@/stores/menu';
 
-import { UserFilled } from '@element-plus/icons-vue'
+const menuStore = useMenuStore();
+
+const handleMenuWidth = () => {
+    menuStore.handleMenuWidth()
+}
+
+
 
 </script>
